@@ -172,7 +172,7 @@ struct QuicklinkTests {
         let editor = QuicklinkEditorSession(quicklink: nil)
         editor.link = "https://example.com/query"
         let start = editor.link.index(editor.link.endIndex, offsetBy: -5)
-        editor.selection = TextSelection(range: start..<editor.link.endIndex)
+        editor.selection = EditorSelection(range: start..<editor.link.endIndex)
         editor.focusedField = .name
         editor.insert("{argument}")
         #expect(editor.link == "https://example.com/{argument}")
@@ -190,7 +190,7 @@ struct QuicklinkTests {
         let editor = QuicklinkEditorSession(quicklink: nil)
         editor.link = "avant 👋 après"
         let cursor = editor.link.index(editor.link.startIndex, offsetBy: 7)
-        editor.selection = TextSelection(range: cursor..<cursor)
+        editor.selection = EditorSelection(range: cursor..<cursor)
         editor.insert("\n")
         #expect(editor.link == "avant 👋\n après")
         editor.insert("{date}")

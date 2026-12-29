@@ -61,7 +61,7 @@ struct SnippetsTests {
     @Test func placeholderInsertionReplacesSelectionAndLeavesTheNextInsertionAtItsCaret() {
         let draft = SnippetEditorSession(record: Self.record("/tmp/editor.md", "Hello", name: "Original"))
         let start = draft.text.startIndex
-        draft.selection = TextSelection(range: start..<draft.text.index(start, offsetBy: 2))
+        draft.selection = EditorSelection(range: start..<draft.text.index(start, offsetBy: 2))
         draft.focusedField = .keyword
 
         draft.insert("{date}")
@@ -78,7 +78,7 @@ struct SnippetsTests {
         let draft = SnippetEditorSession(record: nil)
         draft.text = "Avant 👋 après"
         let caret = draft.text.index(draft.text.startIndex, offsetBy: 7)
-        draft.selection = TextSelection(range: caret..<caret)
+        draft.selection = EditorSelection(range: caret..<caret)
         draft.focusedField = .template
 
         draft.insert("\n")

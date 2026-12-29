@@ -162,7 +162,7 @@ struct FormInputTests {
         let value = "Avant 👋{date} après"
         let caret = value.index(value.startIndex, offsetBy: 13)
         area.draft.text = value
-        area.draft.selection = TextSelection(range: caret..<caret)
+        area.draft.selection = EditorSelection(range: caret..<caret)
         area.render()
         #expect(area.input.selectedRange() == NSRange(caret..<caret, in: value))
     }
@@ -229,6 +229,8 @@ private final class Mounted {
             contentRect: NSRect(x: 0, y: 0, width: 300, height: height),
             styleMask: .borderless, backing: .buffered, defer: false)
         window.isReleasedWhenClosed = false
+        // The bitmap probe identifies light text by its red channel, independent of the host theme.
+        window.appearance = NSAppearance(named: .darkAqua)
         window.contentView = hosting
         render()
     }
@@ -346,7 +348,7 @@ private final class TextArea {
 @Observable
 private final class Draft {
     var text = ""
-    var selection: TextSelection?
+    var selection: EditorSelection?
     var name = ""
     var focused = false
 }
