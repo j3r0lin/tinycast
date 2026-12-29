@@ -1,9 +1,15 @@
 import AppKit
 import SwiftUI
 
+struct EditorSelection: Equatable {
+    enum Indices: Equatable { case selection(Range<String.Index>) }
+    let indices: Indices
+    init(range: Range<String.Index>) { indices = .selection(range) }
+}
+
 struct FormTextArea: NSViewRepresentable {
     @Binding var text: String
-    @Binding var selection: TextSelection?
+    @Binding var selection: EditorSelection?
     @Binding var focused: Bool
     var minimumHeight: CGFloat
     let label: String
@@ -182,7 +188,7 @@ struct FormTextArea: NSViewRepresentable {
 
         private func updateSelection(_ view: NSTextView) {
             guard let range = Range(view.selectedRange(), in: input.text) else { return }
-            input.selection = TextSelection(range: range)
+            input.selection = EditorSelection(range: range)
         }
 
         func textView(_ textView: NSTextView, doCommandBy commandSelector: Selector) -> Bool {

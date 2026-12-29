@@ -71,7 +71,7 @@ final class AppCore {
     let aiChats: AIChatSurfacesState
     let aiSettings = AISettingsStore(
         environmentStore: .keychain,
-        isAppleIntelligenceAvailable: { AppleIntelligenceProvider.status().isAvailable })
+        isAppleIntelligenceAvailable: { LocalModelAvailability.status().isAvailable })
     let mcpSettings = MCPSettingsStore()
     @ObservationIgnored private(set) lazy var mcpOAuth = MCPOAuthManager()
     @ObservationIgnored private(set) lazy var mcp = MCPServerManager(oauth: mcpOAuth)

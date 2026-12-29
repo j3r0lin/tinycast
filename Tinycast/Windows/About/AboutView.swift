@@ -101,12 +101,7 @@ struct AboutView: View {
         guard let lastCheckedAt = updates.lastCheckedAt else {
             return Text("Not checked yet")
         }
-        return Text("Last checked \(.currentDate, format: Self.elapsed(since: lastCheckedAt))")
-    }
-
-    /// Minutes at the finest, so the line re-renders once a minute rather than every second.
-    private static func elapsed(since date: Date) -> SystemFormatStyle.DateReference {
-        .reference(to: date, allowedFields: [.day, .hour, .minute], maxFieldCount: 1)
+        return Text("Last checked \(lastCheckedAt, style: .relative)")
     }
 
     private var links: some View {

@@ -30,7 +30,7 @@ struct OnboardingView: View {
                             .padding(.vertical, inset)
                             .frame(maxWidth: .infinity)
                         }
-                        .defaultScrollAnchor(.center, for: .alignment)
+
                         .scrollIndicators(.hidden)
                     }
                     .id(step)
@@ -160,7 +160,7 @@ struct OnboardingView: View {
             .foregroundStyle(usesReturn ? Color.white : Color.primary)
         }
         .padding(Theme.Spacing.xs)
-        .glassEffect(.regular.tint(usesReturn ? Theme.Colors.brand : nil).interactive(), in: Capsule())
+        .background(usesReturn ? Theme.Colors.brand : Color.clear, in: Capsule()).background(.ultraThinMaterial, in: Capsule())
         .keyboardShortcut(usesReturn ? .defaultAction : nil)
     }
 

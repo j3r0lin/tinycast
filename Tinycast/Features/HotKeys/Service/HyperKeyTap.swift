@@ -1,7 +1,7 @@
 import AppKit
 import Carbon.HIToolbox
 @preconcurrency import IOKit.hidsystem
-import Synchronization
+import os
 
 // Snapshot the mutable C global `mach_task_self_`, so actor code never reads it raw.
 private let machTaskSelf = mach_task_self_
@@ -198,14 +198,14 @@ final class HyperKeyTap {
             var isRunning = true
         }
 
-        private let state: Mutex<State>
+        private let state: OSAllocatedUnfairLock<State>
         private let deliver: @MainActor @Sendable (HyperKeyRoute, HyperKeyEngine.Effect) -> Void
 
         init?(
             engine: HyperKeyEngine,
             deliver: @escaping @MainActor @Sendable (HyperKeyRoute, HyperKeyEngine.Effect) -> Void
         ) {
-            state = Mutex(State(engine: engine))
+            state = OSAllocatedUnfairLock(initialState: State(engine: engine))
             self.deliver = deliver
             let events: CGEventMask =
                 (1 << CGEventType.keyDown.rawValue)
@@ -220,7 +220,7 @@ final class HyperKeyTap {
                     callback: hyperKeyTapCallback,
                     userInfo: Unmanaged.passUnretained(self).toOpaque())
             else { return nil }
-            state.withLock { $0.installation = Installation(port: port) }
+            state.withLockUnchecked { $0.installation = Installation(port: port) }
             let thread = Thread { [self] in run() }
             thread.name = "com.tinycast.hyper-key"
             thread.qualityOfService = .userInteractive
@@ -281,7 +281,7 @@ final class HyperKeyTap {
                 else { return }
                 CFRunLoopAddSource(runLoop, source, .defaultMode)
                 defer { CFRunLoopRemoveSource(runLoop, source, .defaultMode) }
-                let shouldRun = state.withLock { state in
+                let shouldRun = state.withLockUnchecked { state in
                     guard state.isRunning else { return false }
                     state.installation = Installation(port: port, source: source, runLoop: runLoop)
                     return true
@@ -309,7 +309,7 @@ final class HyperKeyTap {
             let flags = event.flags.rawValue
             let isAutorepeat = event.getIntegerValueField(.keyboardEventAutorepeat) != 0
             let now = ProcessInfo.processInfo.systemUptime
-            let (route, result, generation) = state.withLock { state in
+            let (route, result, generation) = state.withLockUnchecked { state in
                 let route = state.engine.route
                 let insideSecureInput = keyCode == route?.tapKeyCode && IsSecureEventInputEnabled()
                 let result = state.engine.handle(

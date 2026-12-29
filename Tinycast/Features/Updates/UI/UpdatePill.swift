@@ -87,9 +87,8 @@ struct UpdatePill: View {
         .padding(.leading, metrics.spacing.lg)
         .padding(.trailing, metrics.spacing.xs)
         .frame(height: metrics.size.menuButton)
-        .glassEffect(
-            .regular.tint(content.tint.opacity(Self.tintOpacity)).interactive(), in: Capsule()
-        )
+        .background(content.tint.opacity(Self.tintOpacity), in: Capsule())
+        .background(.ultraThinMaterial, in: Capsule())
         .fixedSize()
         .padding(.leading, metrics.spacing.md)
     }

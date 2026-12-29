@@ -106,7 +106,7 @@ struct AISettingsView: View {
     }
 
     private var appleIntelligenceStatus: AppleIntelligenceStatus? {
-        settings.isAppleIntelligenceAvailable() ? nil : AppleIntelligenceProvider.status()
+        settings.isAppleIntelligenceAvailable() ? nil : LocalModelAvailability.status()
     }
 
     private var providerSummary: String {

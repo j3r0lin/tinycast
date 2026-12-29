@@ -42,20 +42,19 @@ struct ThinScrollbar: ViewModifier {
         content
             .scrollIndicators(.hidden)  // drop the native scroller (and its flash) entirely
             // Geometry drives the thumb's size/position, never its visibility.
-            .onScrollGeometryChange(for: Metrics.self) { geo in
+            .observingScroll(for: Metrics.self) { geo in
                 Metrics(
                     offset: geo.contentOffset.y,
                     insetTop: geo.contentInsets.top,
                     content: geo.contentSize.height,
                     viewport: geo.containerSize.height
                 )
-            } action: { _, new in
+            } action: { old, new in
                 metrics = new
-            }
-            // Scrolling reveals the thumb (not the rail) and re-hides a beat after it stops; a thumb drag has no scroll phase, so its own handlers own visibility.
-            .onScrollPhaseChange { _, phase in
-                guard !isDragging else { return }
-                phase == .idle ? scheduleScrollStop() : beganScrolling()
+                if old.offset != new.offset && !isDragging {
+                    beganScrolling()
+                    scheduleScrollStop()
+                }
             }
             .overlay(alignment: .topTrailing) { bar }
             // One tracking view over the whole trailing strip owns all pointer handling: transparent except over the thumb, where it takes the drag and forwards wheel events, and never flickers the rail the way a content-level hover did.
@@ -447,6 +446,90 @@ private struct ScrollbarInteraction: NSViewRepresentable {
             guard inZone != lastInZone else { return }
             lastInZone = inZone
             onZoneChange(inZone)
+        }
+    }
+}
+
+struct ScrollSnapshot {
+    let contentOffset: CGPoint
+    let contentInsets: NSEdgeInsets
+    let contentSize: CGSize
+    let containerSize: CGSize
+}
+
+extension View {
+    @MainActor func observingScroll<Value: Equatable>(
+        for type: Value.Type, _ transform: @escaping (ScrollSnapshot) -> Value,
+        action: @escaping (Value, Value) -> Void
+    ) -> some View {
+        background(ScrollProbe(transform: transform, action: action).allowsHitTesting(false))
+    }
+}
+
+private struct ScrollProbe<Value: Equatable>: NSViewRepresentable {
+    let transform: (ScrollSnapshot) -> Value
+    let action: (Value, Value) -> Void
+
+    func makeNSView(context: Context) -> Probe { Probe() }
+    func updateNSView(_ view: Probe, context: Context) {
+        view.owner = self
+        view.schedule()
+    }
+
+    final class Probe: NSView {
+        var owner: ScrollProbe?
+        private weak var scroll: NSScrollView?
+        private var previous: Value?
+        private var pending = false
+        override func viewDidMoveToWindow() {
+            super.viewDidMoveToWindow()
+            NotificationCenter.default.removeObserver(self)
+            scroll = nil
+            schedule()
+        }
+
+        @objc func schedule() {
+            guard !pending else { return }
+            pending = true
+            DispatchQueue.main.async { [weak self] in self?.refresh() }
+        }
+
+        private func findScroll(in view: NSView) -> NSScrollView? {
+            if let target = view as? NSScrollView { return target }
+            for child in view.subviews {
+                if let target = findScroll(in: child) { return target }
+            }
+            return nil
+        }
+
+        private func refresh() {
+            pending = false
+            guard window != nil, let owner else { return }
+            if scroll == nil {
+                var parent = superview
+                while let node = parent, scroll == nil {
+                    scroll = findScroll(in: node)
+                    parent = node.superview
+                }
+                guard let scroll else { return }
+                let clip = scroll.contentView
+                clip.postsBoundsChangedNotifications = true
+                let center = NotificationCenter.default
+                center.addObserver(self, selector: #selector(schedule), name: NSView.boundsDidChangeNotification, object: clip)
+                center.addObserver(self, selector: #selector(schedule), name: NSView.frameDidChangeNotification, object: clip)
+                if let document = scroll.documentView {
+                    document.postsFrameChangedNotifications = true
+                    center.addObserver(self, selector: #selector(schedule), name: NSView.frameDidChangeNotification, object: document)
+                }
+            }
+            guard let scroll, let document = scroll.documentView else { return }
+            let bounds = scroll.contentView.bounds
+            let value = owner.transform(ScrollSnapshot(contentOffset: bounds.origin,
+                contentInsets: scroll.contentInsets, contentSize: document.frame.size, containerSize: bounds.size))
+            guard previous != value else { return }
+            let old = previous ?? value
+            previous = value
+            owner.action(old, value)
         }
     }
 }

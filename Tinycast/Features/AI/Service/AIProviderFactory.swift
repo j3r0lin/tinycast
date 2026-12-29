@@ -10,7 +10,7 @@ enum AIProviderFactory {
         subscription: ChatGPTSubscriptionManager,
         installedAI: InstalledAIManager,
         keyStore: KeychainSecretStore = .aiAPIKeys,
-        guardrails: SystemLanguageModel.Guardrails = .default,
+        guardrails: AppleGuardrails = .default,
         toolServers: AIToolServerSession? = nil,
         toolSession: AIToolSession? = nil
     ) throws -> any AIProvider {
@@ -20,10 +20,11 @@ enum AIProviderFactory {
                 throw AIProviderError.unavailable(
                     String(localized: "Apple Intelligence is disabled in AI Settings."))
             }
-            if let message = AppleIntelligenceProvider.status().message {
+            if let message = LocalModelAvailability.status().message {
                 throw AIProviderError.unavailable(message)
             }
-            return AppleIntelligenceProvider(guardrails: guardrails)
+            guard #available(macOS 26, *) else { throw CocoaError(.featureUnsupported) }
+            return AppleIntelligenceProvider(guardrails: guardrails == .default ? .default : .permissiveContentTransformations)
         case .codex(let model, let effort):
             guard settings.enabledInstalledProviders.contains(.codex) else {
                 throw AIProviderError.unavailable(String(localized: "Codex is disabled in AI Settings."))

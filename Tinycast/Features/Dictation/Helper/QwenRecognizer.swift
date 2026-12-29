@@ -41,6 +41,7 @@ final class QwenRecognizer {
     }
 
     func transcribe(_ samples: [Float], language: String?) throws -> String {
+        guard #available(macOS 15, *) else { throw CocoaError(.featureUnsupported) }
         guard !samples.isEmpty, samples.count <= DictationWire.maximumSamples else {
             throw DictationInferenceError.invalidAudio
         }
@@ -52,6 +53,7 @@ final class QwenRecognizer {
         }.joined(separator: " ")
     }
 
+    @available(macOS 15, *)
     private func decode(_ samples: ArraySlice<Float>, language: String?) throws -> String {
         let spectrum = try mel.features(samples)
         let count = DictationMel.embeddingCount(frames: spectrum.frames)

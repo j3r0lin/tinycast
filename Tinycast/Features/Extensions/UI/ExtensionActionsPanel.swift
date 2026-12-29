@@ -90,7 +90,7 @@ struct ExtensionActionsPanel: View {
             return .handled
         }
         .frame(width: panel.width)
-        .glassEffect(.regular, in: shape)
+        .background(.ultraThinMaterial, in: shape)
         .clipShape(shape)
     }
 

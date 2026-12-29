@@ -1,5 +1,5 @@
 import Foundation
-import Synchronization
+import os
 import UniformTypeIdentifiers
 
 final class FileIndex: Sendable {
@@ -71,8 +71,8 @@ final class FileIndex: Sendable {
         }
     }
 
-    private let state = Mutex(State())
-    private let lister = Mutex(FileIndexCrawler.Lister())
+    private let state = OSAllocatedUnfairLock(initialState: State())
+    private let lister = OSAllocatedUnfairLock(uncheckedState: FileIndexCrawler.Lister())
 
     var snapshot: FileIndexSnapshot? { state.withLock { $0.snapshot } }
 
@@ -386,7 +386,7 @@ final class FileIndex: Sendable {
         else { return nil }
 
         var diff = FolderDiff(folder: path, state: current, snapshot: snapshot, policy: policy)
-        let listed = lister.withLock { lister in
+        let listed = lister.withLockUnchecked { lister in
             recursive
                 ? diff.rescan(base: base, prior: prior, using: lister)
                 : diff.compare(base: base, prior: prior, using: lister)
@@ -609,7 +609,7 @@ private final class SharedBuffer<Element: BitwiseCopyable>: @unchecked Sendable 
 }
 
 private final class Gathered: Sendable {
-    private let storage = Mutex<[TopHits.Hit]>([])
+    private let storage = OSAllocatedUnfairLock<[TopHits.Hit]>(initialState: [])
 
     func append(_ hits: [TopHits.Hit]) { storage.withLock { $0 += hits } }
 

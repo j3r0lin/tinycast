@@ -81,8 +81,8 @@ struct ChatTranscriptView: View {
             }
             .modifier(TranscriptScrollChrome(surface: surface))
             // Reopened chats start at the latest message; other anchor roles fight the reader.
-            .defaultScrollAnchor(.bottom, for: .initialOffset)
-            .onScrollGeometryChange(for: ScrollMark.self) { geometry in
+            .defaultScrollAnchor(.bottom)
+            .observingScroll(for: ScrollMark.self) { geometry in
                 ScrollMark(
                     offset: geometry.contentOffset.y,
                     container: geometry.containerSize.height,

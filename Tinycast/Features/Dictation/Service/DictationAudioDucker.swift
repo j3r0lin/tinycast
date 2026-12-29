@@ -32,12 +32,14 @@ final class DictationAudioDucker: DictationAudioDucking {
     init(
         fileURL: URL = AppPaths.applicationSupport().appending(path: "dictation-volume.json"),
         defaultOutput: @escaping () throws -> Output? = {
-            try AudioHardwareSystem.shared.defaultOutputDevice.flatMap {
+            guard #available(macOS 15, *) else { return nil }
+            return try AudioHardwareSystem.shared.defaultOutputDevice.flatMap {
                 try DictationAudioDucker.output(for: $0)
             }
         },
         resolveOutput: @escaping (String) throws -> Output? = { uid in
-            try AudioHardwareSystem.shared.device(forUID: uid).flatMap {
+            guard #available(macOS 15, *) else { return nil }
+            return try AudioHardwareSystem.shared.device(forUID: uid).flatMap {
                 try DictationAudioDucker.output(for: $0)
             }
         }
@@ -177,6 +179,7 @@ final class DictationAudioDucker: DictationAudioDucking {
         }.value
     }
 
+    @available(macOS 15, *)
     private static func output(for device: AudioHardwareDevice) throws -> Output? {
         guard let control = try device.controls.first(where: isMainOutputVolume) else { return nil }
         return Output(
@@ -184,6 +187,7 @@ final class DictationAudioDucker: DictationAudioDucking {
             read: { try control.volumeScalarValue }, write: { try control.setVolumeScalarValue($0) })
     }
 
+    @available(macOS 15, *)
     private static func isMainOutputVolume(_ control: AudioHardwareControl) -> Bool {
         guard (try? control.classID) == kAudioVolumeControlClassID else { return false }
         func value(for selector: AudioObjectPropertySelector) -> UInt32? {

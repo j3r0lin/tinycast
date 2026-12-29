@@ -1,6 +1,16 @@
 import FoundationModels
 import Foundation
 
+enum AppleGuardrails { case `default`, permissiveContentTransformations }
+
+enum LocalModelAvailability {
+    static func status() -> AppleIntelligenceStatus {
+        guard #available(macOS 26, *) else { return .deviceNotEligible }
+        return AppleIntelligenceProvider.status()
+    }
+}
+
+@available(macOS 26, *)
 /// The only provider with nothing to configure, so a first run may select it unasked.
 struct AppleIntelligenceProvider: AIProvider {
     /// The caller's, not a constant: the default filter refuses text the reader already wrote.

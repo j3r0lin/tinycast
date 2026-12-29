@@ -464,7 +464,7 @@ enum Theme {
         static let night = Color(red: 0.038, green: 0.025, blue: 0.072)
         static let importItemSelectedFill = Colors.brand.opacity(0.28)
         static let featureIconFill = Colors.brand.opacity(0.14)
-        static let emblemInk = Colors.brand.mix(with: .primary, by: 0.40)
+        static let emblemInk = Colors.brand.sonomaBlend(with: .primary, by: 0.40)
         static let featureIconTopEdge = RadialGradient(
             colors: [emblemInk.opacity(0.34), .clear],
             center: .top, startRadius: 0, endRadius: featureIconEdgeRadius)
@@ -747,7 +747,7 @@ enum Theme {
             case .custom(let red, let green, let blue, let opacity):
                 color = Color(.sRGB, red: red, green: green, blue: blue, opacity: opacity)
             }
-            return vertical(color.mix(with: .white, by: 0.2), color)
+            return vertical(color.sonomaBlend(with: .white, by: 0.2), color)
         }
 
         private static func tintSwatch(_ preset: SystemIconTheme.Tint.Preset, isDark: Bool) -> UInt32 {
@@ -805,6 +805,13 @@ enum Theme {
 
 extension View {
     func frosted(in shape: some Shape) -> some View {
-        glassEffect(.regular.interactive(), in: shape)
+        background(.ultraThinMaterial, in: shape)
+    }
+}
+
+private extension Color {
+    func sonomaBlend(with other: Color, by amount: CGFloat) -> Color {
+        let base = NSColor(self)
+        return Color(nsColor: base.blended(withFraction: amount, of: NSColor(other)) ?? base)
     }
 }

@@ -78,6 +78,17 @@ nonisolated enum ClipboardTextExtractor {
         _ strip: CGImage, keepingCentresIn rows: Range<Double>
     ) async throws -> String {
         try Task.checkCancellation()
+        guard #available(macOS 15, *) else {
+            let legacy = VNRecognizeTextRequest()
+            legacy.recognitionLevel = .accurate
+            legacy.automaticallyDetectsLanguage = true
+            try VNImageRequestHandler(cgImage: strip, options: [:]).perform([legacy])
+            try Task.checkCancellation()
+            return (legacy.results ?? [])
+                .filter { rows.contains((1 - $0.boundingBox.midY) * Double(strip.height)) }
+                .compactMap { $0.topCandidates(1).first?.string }
+                .joined(separator: "\n")
+        }
         var request = RecognizeTextRequest()
         request.recognitionLevel = .accurate
         request.minimumTextHeightFraction = 0

@@ -325,11 +325,11 @@ private struct SettingsEditorPanelSurface: ViewModifier {
         if controlsOnGlass {
             draggable
                 .background(Theme.Colors.panelScrim, in: shape)
-                .glassEffect(.regular, in: shape)
+                .background(.ultraThinMaterial, in: shape)
         } else {
             draggable
                 .background(Theme.Colors.panelScrim, in: shape)
-                .background { Color.clear.glassEffect(.regular, in: shape) }
+                .background { Color.clear.background(.ultraThinMaterial, in: shape) }
         }
     }
 }
@@ -387,7 +387,6 @@ struct SettingsFilterField: View {
                 .textFieldStyle(.plain)
                 .labelsHidden()
                 .focused($focused)
-                .pointerStyle(.horizontalText)
             if !query.isEmpty {
                 Button {
                     query = ""

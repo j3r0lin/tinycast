@@ -15,7 +15,7 @@ final class QuicklinkEditorSession {
     var openWithBundleID: String?
     var showsInRootSearch: Bool
     var isPinned: Bool
-    var selection: TextSelection?
+    var selection: EditorSelection?
     var focusedField: Field = .link
     var errorMessage: String?
 
@@ -62,7 +62,7 @@ final class QuicklinkEditorSession {
             link += token
         }
         let caret = link.index(link.startIndex, offsetBy: offset + token.count)
-        selection = TextSelection(range: caret..<caret)
+        selection = EditorSelection(range: caret..<caret)
         focusedField = .link
     }
 }

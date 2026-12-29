@@ -592,10 +592,10 @@ enum CalcTimeZone {
             let days = dates.dateComponents([.day], from: from, to: to).day
         else { return nil }
         guard days != 0 else { return "" }
-        var relative = Date.AnchoredRelativeFormatStyle(
-            anchor: to, presentation: .named, locale: calendar.locale ?? Locale(identifier: "en_US"),
-            calendar: dates)
-        relative.allowedFields = [.day]
-        return " (\(from.formatted(relative)))"
+        let relative = RelativeDateTimeFormatter()
+        relative.dateTimeStyle = .named
+        relative.locale = calendar.locale ?? Locale(identifier: "en_US")
+        relative.calendar = dates
+        return " (\(relative.localizedString(from: DateComponents(day: days))))"
     }
 }

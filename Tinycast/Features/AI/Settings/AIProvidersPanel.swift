@@ -295,7 +295,7 @@ struct AIProvidersPanel: View {
                 if available {
                     Text("Ready")
                         .foregroundStyle(.secondary)
-                } else if AppleIntelligenceProvider.status().isSupported {
+                } else if LocalModelAvailability.status().isSupported {
                     Button("Open System Settings…") {
                         NSWorkspace.shared.open(AppleIntelligence.settingsURL)
                     }
@@ -305,7 +305,7 @@ struct AIProvidersPanel: View {
                 Text(
                     available
                         ? String(localized: "Runs on this Mac. Nothing leaves it.")
-                        : AppleIntelligenceProvider.status().message
+                        : LocalModelAvailability.status().message
                             ?? String(localized: "Not available on this Mac."))
             }
         } header: {
@@ -783,7 +783,7 @@ struct AIProvidersPanel: View {
     private func routeToggle(_ route: AIProviderRoute) -> some View {
         // Off for display only: the stored choice belongs to the reader, not to this Mac.
         let unsupported =
-            route == .appleIntelligence && !AppleIntelligenceProvider.status().isSupported
+            route == .appleIntelligence && !LocalModelAvailability.status().isSupported
         return Toggle(
             "Enable \(title(for: route))",
             isOn: Binding(

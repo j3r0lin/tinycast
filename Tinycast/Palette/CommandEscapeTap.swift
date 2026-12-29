@@ -1,6 +1,6 @@
 import AppKit
 import Carbon.HIToolbox
-import Synchronization
+import os
 
 private func commandEscapeTapCallback(
     proxy: CGEventTapProxy, type: CGEventType, event: CGEvent,
@@ -85,7 +85,7 @@ final class CommandEscapeTap {
             var installation: Installation?
         }
 
-        private let state = Mutex(State())
+        private let state = OSAllocatedUnfairLock(initialState: State())
         private let installer: Installer
         private let onChord: @MainActor @Sendable () -> Void
 
@@ -131,7 +131,7 @@ final class CommandEscapeTap {
                 else { return }
                 CFRunLoopAddSource(runLoop, source, .defaultMode)
                 defer { CFRunLoopRemoveSource(runLoop, source, .defaultMode) }
-                let shouldRun = state.withLock { state in
+                let shouldRun = state.withLockUnchecked { state in
                     guard state.isActive else { return false }
                     state.installation = Installation(port: port, runLoop: runLoop)
                     return true

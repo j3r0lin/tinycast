@@ -13,7 +13,7 @@ final class SnippetEditorSession {
     var text: String
     var isEnabled: Bool
     var showsConfirmation: Bool
-    var selection: TextSelection?
+    var selection: EditorSelection?
     var focusedField: Field = .template
     var errorMessage: String?
     var isSaving = false
@@ -58,7 +58,7 @@ final class SnippetEditorSession {
             text += token
         }
         let caret = text.index(text.startIndex, offsetBy: offset + token.count)
-        selection = TextSelection(range: caret..<caret)
+        selection = EditorSelection(range: caret..<caret)
         focusedField = .template
     }
 }

@@ -46,6 +46,7 @@ enum TextTranslator {
     static func translate(_ text: String, to target: Locale.Language) async throws -> String {
         guard let source = sourceLanguage(of: text) else { throw Failure.undetectableSource }
         guard !isSameLanguage(source, target) else { return text }
+        guard #available(macOS 26, *) else { throw Failure.unsupported }
         let availability = LanguageAvailability()
         switch await availability.status(from: source, to: target) {
         case .installed:
@@ -71,6 +72,7 @@ enum TextTranslator {
         throw Failure.notInstalled(language: displayName(of: targetIsInstalled ? source : target))
     }
 
+    @available(macOS 26, *)
     private static func translate(
         _ text: String, from source: Locale.Language, to target: Locale.Language
     ) async throws -> String {
@@ -84,6 +86,7 @@ enum TextTranslator {
     }
 
     /// A download is a locale, so the region a bare code resolves to can miss the one installed.
+    @available(macOS 26, *)
     private static func installedPair(
         _ sources: [Locale.Language], _ targets: [Locale.Language],
         _ availability: LanguageAvailability
@@ -123,7 +126,8 @@ enum TextTranslator {
 
     /// The framework's own list, so the picker cannot offer a pair that only fails at press time.
     static func supportedLanguages() async -> [Locale.Language] {
-        await LanguageAvailability().supportedLanguages
+        guard #available(macOS 26, *) else { return [] }
+        return await LanguageAvailability().supportedLanguages
             .sorted { displayName(of: $0) < displayName(of: $1) }
     }
 }

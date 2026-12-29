@@ -31,6 +31,7 @@ final class OpenCodeMCPBridge {
     isolated deinit { task?.cancel() }
 
     func start() async throws -> String {
+        guard #available(macOS 26, *) else { throw CocoaError(.featureUnsupported) }
         let listener = try NetworkListener(
             using: .parameters { TCP() }
                 .localEndpoint(.hostPort(host: .ipv4(.loopback), port: .any)))
@@ -88,6 +89,7 @@ final class OpenCodeMCPBridge {
         failure(error.localizedDescription)
     }
 
+    @available(macOS 26, *)
     private func receive(_ connection: NetworkConnection<TCP>) async {
         do {
             let body = try await withThrowingTaskGroup(of: Data.self) { group in
@@ -118,6 +120,7 @@ final class OpenCodeMCPBridge {
         let status: String
     }
 
+    @available(macOS 26, *)
     private func read(_ connection: NetworkConnection<TCP>) async throws -> Data {
         var bytes = Data()
         var bodyStart: Int?
@@ -263,6 +266,7 @@ final class OpenCodeMCPBridge {
         ])
     }
 
+    @available(macOS 26, *)
     private func send(
         _ connection: NetworkConnection<TCP>, status: String, body: Data?
     ) async throws {

@@ -53,7 +53,7 @@ struct NoteEditorView: NSViewRepresentable {
 
         private var input: NoteEditorInput
         private var isInstalling = false
-        private var undoObservers: [NotificationCenter.ObservationToken] = []
+        private var undoObservers: [NSObjectProtocol] = []
         /// Held here because the layout manager keeps its delegate weakly.
         private let fragmentProvider = NoteLayoutFragmentProvider()
 
@@ -64,16 +64,16 @@ struct NoteEditorView: NSViewRepresentable {
             super.init()
             let center = NotificationCenter.default
             undoObservers = [
-                center.addObserver(of: editorUndoManager, for: .didUndoChange) { [weak self] _ in
-                    self?.sourceDidChange()
+                center.addObserver(forName: .NSUndoManagerDidUndoChange, object: editorUndoManager, queue: .main) { [weak self] _ in
+                    MainActor.assumeIsolated { self?.sourceDidChange() }
                 },
-                center.addObserver(of: editorUndoManager, for: .didRedoChange) { [weak self] _ in
-                    self?.sourceDidChange()
+                center.addObserver(forName: .NSUndoManagerDidRedoChange, object: editorUndoManager, queue: .main) { [weak self] _ in
+                    MainActor.assumeIsolated { self?.sourceDidChange() }
                 }
             ]
         }
 
-        deinit {
+        isolated deinit {
             for observer in undoObservers { NotificationCenter.default.removeObserver(observer) }
         }
 
@@ -236,7 +236,7 @@ struct NoteEditorView: NSViewRepresentable {
         textView.smartInsertDeleteEnabled = false
         textView.usesFindBar = true
         // Its affordance is a child window that drags a closed note back on screen.
-        textView.writingToolsBehavior = .none
+        if #available(macOS 15, *) { textView.writingToolsBehavior = .none }
         textView.allowsUndo = true
         textView.linkTextAttributes = [.foregroundColor: NSColor.linkColor, .cursor: NSCursor.pointingHand]
         textView.typingAttributes = NoteMarkdownStyler.literal

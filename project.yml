@@ -2,7 +2,7 @@ name: Tinycast
 options:
   bundleIdPrefix: com.abueammar.tinycast
   deploymentTarget:
-    macOS: "26.0"
+    macOS: "14.8"
   createIntermediateGroups: true
   developmentLanguage: en
   groupSortPosition: top
@@ -17,7 +17,7 @@ settings:
     # A stable self-signed identity keeps the Accessibility grant across rebuilds. docs/signing.md
     CODE_SIGN_IDENTITY: "Tinycast Self-Signed"
     SWIFT_STRICT_CONCURRENCY: complete
-    TINYCAST_BUNDLE_IDENTIFIER: com.abueammar.tinycast
+    TINYCAST_BUNDLE_IDENTIFIER: com.abueammar.tinycast.sonoma
     TINYCAST_URL_SCHEME: tinycast
     # iCloud needs a profile, so only a build that names one swaps in TinycastCloud.entitlements.
     TINYCAST_ENTITLEMENTS: Tinycast/Tinycast.entitlements
@@ -143,6 +143,7 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: "$(TINYCAST_BUNDLE_IDENTIFIER).tests"
+        MACOSX_DEPLOYMENT_TARGET: "26.0"
         GENERATE_INFOPLIST_FILE: YES
         # Explicit: the host is named after Debug's product, not after its target.
         TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Tinycast Dev.app/Contents/MacOS/Tinycast Dev"
