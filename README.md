@@ -1,3 +1,22 @@
+## Intel Mac 兼容分支
+
+本分支基于上游 v0.19.1，目标为 Intel Mac 和 macOS 14.8 及以上。下方原版安装链接指向上游版本，在 Sonoma 上请从本分支源码构建。发布版使用独立标识 `com.abueammar.tinycast.sonoma`，不会自动升级到上游版本。
+
+使用 Xcode 27.2 在仓库根目录运行以下命令。构建结果在 `DerivedData/Build/Products/Release/Tinycast.app`。此命令使用临时签名，未经过 Apple 公证。
+
+```sh
+xcodebuild -scheme Tinycast -configuration Release \
+  -destination 'generic/platform=macOS' -derivedDataPath "$PWD/DerivedData" \
+  ARCHS=x86_64 ONLY_ACTIVE_ARCH=NO CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual \
+  DEVELOPMENT_TEAM= SWIFT_COMPILATION_MODE=incremental MARKETING_VERSION=0.19.1 build
+```
+
+Sonoma 使用系统材质和 AppKit 滚动观察。Apple Intelligence、系统翻译、Qwen 听写、听写期间自动降低音量、MCP OAuth 本地回调和 OpenCode MCP 桥接在此系统上不可用。导入器仍要求 Raycast 2.0 或更新版本。
+
+测试宿主要求 macOS 26。已在 Apple Silicon 上通过 Rosetta 运行 Intel 测试，笔记编辑器中 Markdown 鼠标定位测试仍有失败。尚未在 Intel Sonoma 上实机验证。
+
+---
+
 <h1 align="center">
   <a href="https://tinycast.dev"><img src="docs/images/icon.png" alt="Tinycast app icon" width="128" height="128"></a><br>
   Tinycast
