@@ -109,6 +109,95 @@ struct DictionaryTests {
         <span class="trg"><span class="trans">the god of love</span></span></span></span></span></d:entry>
         """
 
+    // swiftlint:disable line_length
+    /// Trimmed from the OALDPE record for `orca`: the head, one sense and its Word Origin.
+    static let oaldpeOrca = """
+        <oaldpe class="oaldpe"><div class="oald oald-entry-root visible" id="entryContent"><div class="entry" id="orca">\
+        <div class="top-container"><div class="top-g" id="orca_topg_1"><div class="webtop">\
+        <h1 class="headword" headword="orca" id="orca_h_1" syllable="or·ca">orca</h1> <span class="pos">noun</span>\
+        <span class="phonetics"> <div class="phons_br">\
+        <a class="sound audio_play_button pron-uk icon-audio" href="javascript:new Audio(&quot;orca__gb_1.mp3&quot;).play();" style="cursor: pointer" valign="top">\
+        </a><span class="phon">/ˈɔːkə/</span></div> <div class="phons_n_am">\
+        <a class="sound audio_play_button pron-us icon-audio" href="javascript:new Audio(&quot;orca__us_1.mp3&quot;).play();" style="cursor: pointer" valign="top">\
+        </a><span class="phon">/ˈɔːrkə/</span></div></span>\
+        <div class="variants" id="orca_vgs_1" type="vf">(also <span class="v-g" id="orca_vg_1">\
+        <span class="v" id="orca_v_1">killer whale</span></span>)</div></div></div></div><ol class="sense_single">\
+        <li class="sense" id="orca_sng_2"><span class="iteration single">❑</span><span class="sensetop">\
+        <span class="def">a black and white <a class="Ref" href="x-dictionary:d:whale" title="whale definition">\
+        <span class="ndv">whale</span></a> that eats meat</span><deft><chn>逆戟鲸；虎鲸；杀人鲸</chn></deft></span>\
+        <div class="collapse"><span class="unbox" id="orca_unbox_1" unbox="wordorigin">\
+        <span class="box_title">Word Origin<unboxx><chn>词源</chn></unboxx></span><span class="body">\
+        <span class="p">late 20th cent.: from Latin, denoting a kind of whale.<ubx><chn><ai>20世纪末：源自拉丁语，指鲸鱼的一种。</ai>\
+        </chn></ubx></span></span></span></div> </li></ol></div></div>
+        <div class="pseudo-footer" style="display: none;">\
+        <a class="entry-link-placeholder" href="x-dictionary:d:placeholder"></a></div></oaldpe>
+        """
+
+    /// Trimmed from the OALDPE record for `serendipity`: a single sense with an example.
+    static let oaldpeSerendipity = """
+        <oaldpe class="oaldpe"><div class="oald oald-entry-root visible" id="entryContent">\
+        <div class="entry" id="serendipity"><div class="top-container"><div class="top-g" id="serendipity_topg_1">\
+        <div class="webtop">\
+        <h1 class="headword" headword="serendipity" id="serendipity_h_1" syllable="ser·en·dip·i·ty">serendipity</h1> <span class="pos">noun</span>\
+        <span class="phonetics"> <div class="phons_br">\
+        <a class="sound audio_play_button pron-uk icon-audio" href="javascript:new Audio(&quot;serendipity__gb_1.mp3&quot;).play();" style="cursor: pointer" valign="top">\
+        </a><span class="phon">/ˌserənˈdɪpəti/</span></div> <div class="phons_n_am">\
+        <a class="sound audio_play_button pron-us icon-audio" href="javascript:new Audio(&quot;serendipity__us_2.mp3&quot;).play();" style="cursor: pointer" valign="top">\
+        </a><span class="phon">/ˌserənˈdɪpəti/</span></div></span><span class="grammar">[uncountable]</span></div></div>\
+        </div><ol class="sense_single"><li class="sense" id="serendipity_sng_1"><span class="iteration single">❑</span>\
+        <span class="sensetop">\
+        <span class="def">the fact of something interesting or pleasant happening by chance</span><deft>\
+        <chn>巧事；机缘凑巧</chn></deft></span><ul class="examples"><li class="">\
+        <span class="x">Meeting her like that, and there of all places, was true serendipity!<xt><chn>\
+        <ai>就这样遇见她，而且是在任何地方，真是机缘巧合！</ai></chn></xt></span></li></ul><div class="collapse">\
+        <span class="unbox" id="serendipity_unbox_1" unbox="wordorigin"><span class="box_title">Word Origin<unboxx>\
+        <chn>词源</chn></unboxx></span><span class="body">\
+        <span class="p">1754: coined by Horace Walpole, suggested by <span class="ei">The Three Princes of Serendip</span>, the title of a fairy tale in which the heroes “were always making discoveries, by accidents and sagacity, of things they were not in quest of”.<ubx>\
+        <chn><ai>1754 年：由霍勒斯·沃波尔 (Horace Walpole) 在《塞伦迪普三王子》的建议下创造，这是一个童话故事的标题，故事中的英雄们“总是通过偶然和智慧发现他们并不追求的事物”。</ai></chn>\
+        </ubx></span></span></span></div> </li></ol></div></div>
+        <div class="pseudo-footer" style="display: none;">\
+        <a class="entry-link-placeholder" href="x-dictionary:d:placeholder"></a></div></oaldpe>
+        """
+
+    /// Trimmed from the OALDPE record for `run`: the first two senses of a sense group.
+    static let oaldpeRun = """
+        <oaldpe class="oaldpe"><div class="oald oald-entry-root visible" id="entryContent">\
+        <div class="entry" id="run_1"><div class="top-container"><div class="top-g" id="run_topg_2"><div class="webtop">\
+        <h1 class="headword" id="run_h_1" ox3000="y">run</h1> <span class="pos">verb</span>\
+        <span class="phonetics"> <div class="phons_br">\
+        <a class="sound audio_play_button pron-uk icon-audio" href="javascript:new Audio(&quot;run__gb_1.mp3&quot;).play();" style="cursor: pointer" valign="top">\
+        </a><span class="phon">/rʌn/</span></div> <div class="phons_n_am">\
+        <a class="sound audio_play_button pron-us icon-audio" href="javascript:new Audio(&quot;run__us_1.mp3&quot;).play();" style="cursor: pointer" valign="top">\
+        </a><span class="phon">/rʌn/</span></div></span></div></div></div><ol class="senses_multiple">\
+        <span class="shcut-g" id="run_sngs_1"> <h2 class="shcut" id="run_shcut_1">move fast on foot<shcut><chn>奔跑</chn>\
+        </shcut></h2><li cefr="a1" class="sense" id="run_sng_1" ox3000="y" sensenum="1"><span class="iteration">1</span>\
+        <span class="sensetop"><div class="symbols">\
+        <a href="x-dictionary:d:@wordlists_oxford3000-5000_dataset=english&amp;list=ox3000&amp;level=a1">\
+        <span class="ox3ksym_a1"> </span></a></div>\
+        </span> <span class="grammar">[intransitive]</span> <span class="def">to move using your legs, going faster than when you walk</span>\
+        <deft><chn>跑；奔跑</chn></deft><ul class="examples"><li class="">\
+        <span class="x">Can you run as fast as Mike?<a class="sound audio_play_button pron-uk icon-audio app" href="javascript:new Audio(&quot;_run%23_gbs_1.mp3&quot;).play();">\
+        </a>\
+        <a class="sound audio_play_button pron-us icon-audio app" href="javascript:new Audio(&quot;_run%23_uss_1.mp3&quot;).play();">\
+        </a><xt><chn>你能和迈克跑得一样快吗？</chn></xt></span></li><li class="">\
+        <span class="x">They turned and ran when they saw us coming.<a class="sound audio_play_button pron-uk icon-audio app" href="javascript:new Audio(&quot;_run%23_brs_25.mp3&quot;).play();">\
+        </a>\
+        <a class="sound audio_play_button pron-us icon-audio app" href="javascript:new Audio(&quot;_run%23_uss_25.mp3&quot;).play();">\
+        </a><xt><chn>他们看见我们过来，转身就跑。</chn></xt></span></li></ul></li>\
+        <li cefr="a1" class="sense" id="run_sng_2" ox3000="y" sensenum="2"><span class="iteration">2</span>\
+        <span class="sensetop"><div class="symbols">\
+        <a href="x-dictionary:d:@wordlists_oxford3000-5000_dataset=english&amp;list=ox3000&amp;level=a1">\
+        <span class="ox3ksym_a1"> </span></a></div>\
+        </span> <span class="grammar">[transitive]</span> <span class="cf">run something</span> <span class="def">to travel a particular distance by running</span>\
+        <deft><chn>跑（某段距离）</chn></deft><ul class="examples"><li class="">\
+        <span class="x">Who was the first person to <span class="eb">run a mile</span> in under four minutes?<a class="sound audio_play_button pron-uk icon-audio app" href="javascript:new Audio(&quot;_run%23_gbs_2.mp3&quot;).play();">\
+        </a>\
+        <a class="sound audio_play_button pron-us icon-audio app" href="javascript:new Audio(&quot;_run%23_uss_2.mp3&quot;).play();">\
+        </a><xt><chn>是谁第一个用了不到四分钟跑完一英里？</chn></xt></span></li></ul></li></span></ol></div></div></oaldpe>
+        """
+
+    // swiftlint:enable line_length
+
     static let mangoBlocks: [Block] = [
         .headword("man·go", homograph: nil, pronunciation: "ˈmaNGɡō"),
         .partOfSpeech([
@@ -128,6 +217,94 @@ struct DictionaryTests {
             Run(text: "manga", style: .italic), Run(text: ".", style: .plain)
         ])
     ]
+
+    @Test func anOALDPEEntryReadsItsHeadwordSensesAndOrigin() {
+        #expect(
+            DictionaryMarkup.blocks(fromXHTML: Self.oaldpeOrca) == [
+                .headword("orca", homograph: nil, pronunciation: "BrE /ˈɔːkə/, AmE /ˈɔːrkə/"),
+                .partOfSpeech([
+                    Run(text: "noun", style: .label), Run(text: " (also ", style: .plain),
+                    Run(text: "killer whale", style: .strong), Run(text: ")", style: .plain)
+                ]),
+                .sense(
+                    number: nil,
+                    [Run(text: "a black and white whale that eats meat 逆戟鲸；虎鲸；杀人鲸", style: .plain)]),
+                .section("Word Origin 词源"),
+                .paragraph([
+                    Run(
+                        text: "late 20th cent.: from Latin, denoting a kind of whale. 20世纪末：源自拉丁语，指鲸鱼的一种。",
+                        style: .plain)
+                ])
+            ])
+    }
+
+    @Test func anOALDPEExampleStaysOnItsOwnLineBelowItsSense() {
+        #expect(
+            DictionaryMarkup.blocks(fromXHTML: Self.oaldpeSerendipity) == [
+                .headword("serendipity", homograph: nil, pronunciation: "/ˌserənˈdɪpəti/"),
+                .partOfSpeech([Run(text: "noun [uncountable]", style: .label)]),
+                .sense(
+                    number: nil,
+                    [
+                        Run(
+                            text: "the fact of something interesting or pleasant happening by chance 巧事；机缘凑巧",
+                            style: .plain)
+                    ]),
+                .example([
+                    Run(
+                        text: "Meeting her like that, and there of all places, was true serendipity!",
+                        style: .example),
+                    Run(text: " 就这样遇见她，而且是在任何地方，真是机缘巧合！", style: .plain)
+                ]),
+                .section("Word Origin 词源"),
+                .paragraph([
+                    Run(
+                        text: "1754: coined by Horace Walpole, suggested by ",
+                        style: .plain),
+                    Run(text: "The Three Princes of Serendip", style: .italic),
+                    Run(
+                        text: ", the title of a fairy tale in which the heroes “were always making discoveries, "
+                            + "by accidents and sagacity, of things they were not in quest of”."
+                            + " 1754 年：由霍勒斯·沃波尔 (Horace Walpole) 在《塞伦迪普三王子》的建议下创造，这是一个童话故事的标题，"
+                            + "故事中的英雄们“总是通过偶然和智慧发现他们并不追求的事物”。",
+                        style: .plain)
+                ])
+            ])
+    }
+
+    @Test func anOALDPESenseGroupSplitsIntoNumberedSensesWithTheirExamples() {
+        #expect(
+            DictionaryMarkup.blocks(fromXHTML: Self.oaldpeRun) == [
+                .headword("run", homograph: nil, pronunciation: "/rʌn/"),
+                .partOfSpeech([Run(text: "verb", style: .label)]),
+                .section("move fast on foot 奔跑"),
+                .sense(
+                    number: "1",
+                    [
+                        Run(text: "[intransitive]", style: .label),
+                        Run(text: " to move using your legs, going faster than when you walk 跑；奔跑", style: .plain)
+                    ]),
+                .example([
+                    Run(text: "Can you run as fast as Mike?", style: .example),
+                    Run(text: " 你能和迈克跑得一样快吗？", style: .plain)
+                ]),
+                .example([
+                    Run(text: "They turned and ran when they saw us coming.", style: .example),
+                    Run(text: " 他们看见我们过来，转身就跑。", style: .plain)
+                ]),
+                .sense(
+                    number: "2",
+                    [
+                        Run(text: "[transitive] run something", style: .label),
+                        Run(text: " to travel a particular distance by running 跑（某段距离）", style: .plain)
+                    ]),
+                .example([
+                    Run(
+                        text: "Who was the first person to run a mile in under four minutes?", style: .example),
+                    Run(text: " 是谁第一个用了不到四分钟跑完一英里？", style: .plain)
+                ])
+            ])
+    }
 
     @Test func everyStructuralSpanBecomesOneBlock() {
         #expect(DictionaryMarkup.blocks(fromXHTML: Self.mango) == Self.mangoBlocks)
