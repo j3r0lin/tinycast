@@ -89,6 +89,8 @@ private extension MenuPanelCorner {
         at selection: Int, searchQuery: ActionMenuSearchQuery, menuSelection: Binding<Int>,
         onActivate: @escaping (Int) -> Void
     ) -> PaletteMenuContent?
+    /// True when Space after the query goes on into the row, to its first field or its own screen.
+    func entersOnSpace(at selection: Int, hasFields: Bool) -> Bool
     func activate(at selection: Int)
     /// ⌘↵. False when the selection has no secondary action, leaving the key unhandled.
     func secondary(at selection: Int) -> Bool
@@ -119,6 +121,7 @@ extension PaletteScreen {
     func tabTarget(from selection: Int, backwards: Bool) -> Int? { nil }
     func tab(at selection: Int, backwards: Bool) -> Bool { false }
     func actions(at selection: Int) -> PopoverMenuContent? { nil }
+    func entersOnSpace(at selection: Int, hasFields: Bool) -> Bool { false }
     func menuContent(
         at selection: Int, searchQuery: ActionMenuSearchQuery, menuSelection: Binding<Int>,
         onActivate: @escaping (Int) -> Void

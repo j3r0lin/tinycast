@@ -272,6 +272,13 @@ struct LauncherScreen: PaletteScreen {
         }
     }
 
+    /// Only an alias typed in full, and only where typing goes on: Space never just runs a thing.
+    func entersOnSpace(at selection: Int, hasFields: Bool) -> Bool {
+        guard let entry = entry(at: selection), core.aliases.isAlias(vm.query, of: entry.preferenceKey)
+        else { return false }
+        return hasFields || core.launcherCoordinator.opensForTyping(entry)
+    }
+
     func activate(at selection: Int) {
         switch row(at: selection) {
         // Error cards no-op — copyCalculatorResult only acts on value payloads.

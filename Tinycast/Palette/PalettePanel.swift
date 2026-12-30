@@ -10,6 +10,8 @@ final class PalettePanel: NSPanel, AnimatedPanel {
 
     /// Bare backspace, which the field editor swallows before `onKeyPress` could see it.
     var onBareBackspace: (() -> Bool)?
+    /// Space at the end of the text, handed that text; true when it led somewhere, not typed.
+    var onTrailingSpace: ((String) -> Bool)?
     /// Escape, which a focused form field answers before `onKeyPress` could see it.
     var onEscape: (() -> Bool)?
     /// Command chords the field editor swallows, plus the ones no main menu handles.
@@ -51,6 +53,24 @@ final class PalettePanel: NSPanel, AnimatedPanel {
         case kVK_RightArrow where editor.selectedRange().location == (editor.string as NSString).length:
             return .trailing
         default: return nil
+        }
+    }
+
+    /// Nil for a Space an IME is composing with, a held one, or one typed anywhere but the end.
+    private func textBeforeTrailingSpace(_ event: NSEvent) -> String? {
+        guard Int(event.keyCode) == kVK_Space, !event.isARepeat,
+            event.modifierFlags.isDisjoint(with: [.command, .option, .control, .shift]),
+            let editor = fieldEditor, !editor.hasMarkedText(),
+            editor.selectedRange() == NSRange(location: editor.string.utf16.count, length: 0)
+        else { return nil }
+        return editor.string
+    }
+
+    /// SwiftUI swaps the field a run loop turn later, and keys already queued would beat it there.
+    private func waitForField(toDrop text: String) {
+        let deadline = Date(timeIntervalSinceNow: 0.25)
+        while isKeyWindow, fieldEditor.map({ $0.string == text }) ?? true, Date() < deadline {
+            RunLoop.main.run(mode: .default, before: Date(timeIntervalSinceNow: 0.01))
         }
     }
 
@@ -220,6 +240,12 @@ final class PalettePanel: NSPanel, AnimatedPanel {
             fieldEditor?.hasMarkedText() != true,
             onBareBackspace?() == true
         {
+            return
+        }
+        if event.type == .keyDown, let text = textBeforeTrailingSpace(event),
+            onTrailingSpace?(text) == true
+        {
+            waitForField(toDrop: text)
             return
         }
         if event.type == .keyDown, let boundary = headerFieldBoundary(for: event),

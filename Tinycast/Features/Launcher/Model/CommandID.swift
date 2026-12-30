@@ -252,6 +252,24 @@ enum CommandID: String, CaseIterable, Codable, Sendable {
         self == .openInBrowser || self == .runShellCommand
     }
 
+    /// Opens on a field to type in, so an alias and Space may lead straight into it.
+    var opensForTyping: Bool {
+        switch self {
+        case .quickAI, .aiChat, .calculatorHistory, .clipboardHistory, .searchEmoji, .searchFiles,
+            .searchMenuItems, .switchWindows, .switchWindowsBackwards, .createCustomCommand,
+            .searchCustomCommands, .define, .createEvent, .searchNotes, .switchRoom,
+            .createRoom, .createQuicklink, .searchQuicklinks, .searchSnippets, .createSnippet:
+            true
+        case .fixGrammar, .rewrite, .translate, .summarize, .pasteSequentially, .openCamera,
+            .openInBrowser, .runShellCommand, .joinNextMeeting, .mySchedule, .copyMeetingLink,
+            .openInCalendar, .showNotes, .createNote, .createWindowLayout, .captureWindowLayout,
+            .switchToPreviousRoom, .tidyCurrentRoom, .importQuicklinks, .exportQuicklinks,
+            .exportSettings, .importSettings, .importFromRaycast, .checkForUpdates, .settings, .about,
+            .support, .quit:
+            false
+        }
+    }
+
     /// A chord carries no query, and none should be able to terminate the app outright.
     var hotKeyAction: HotKeyAction? {
         isQueryDriven || self == .quit ? nil : .command(self)

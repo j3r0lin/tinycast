@@ -396,6 +396,12 @@ an alternate title by score, so `dark` finds an alias `toggle light / dark`, whi
 `iterm` never beats Terminal's own prefix. `AppIndex` reads the alias at rank time, keying its
 memos on the store's revision.
 
+**Space after a whole alias goes on into its entry**, when typing goes on there: `df`, Space, then a
+word looks the word up. An entry with inline fields focuses its first one; a command whose
+`CommandID.opensForTyping` is true, or an extension command with a view, opens. The entry must be the
+selected row and the text its complete alias, so `d` and Space, or `define` and Space, still type a
+space. An app, a lock or anything else that would just run needs ↵: a Space must never run a thing.
+
 A launcher row shows its entry's alias as a small chip after the name, so what a badge-bearing
 result will answer to is visible without opening anything.
 

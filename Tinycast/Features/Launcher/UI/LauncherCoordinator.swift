@@ -295,6 +295,14 @@ final class LauncherCoordinator {
         AppLauncher.showInFinder(app.url)
     }
 
+    func opensForTyping(_ entry: AppEntry) -> Bool {
+        switch entry.kind {
+        case .command: CommandCatalog.command(for: entry)?.opensForTyping ?? false
+        case .extensionCommand: core.extensions.resolve(entry)?.1.mode == .view
+        default: false
+        }
+    }
+
     func argumentValues(for entry: AppEntry) -> [String: String] {
         let palette = core.palette
         switch entry.kind {

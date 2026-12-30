@@ -30,6 +30,12 @@ final class AliasStore {
 
     func alias(for entryKey: String) -> String? { aliases[entryKey] }
 
+    /// The whole alias, folded the way ranking compares it.
+    func isAlias(_ query: String, of entryKey: String) -> Bool {
+        guard let alias = aliases[entryKey] else { return false }
+        return FuzzyMatch.normalized(alias) == FuzzyMatch.normalized(query)
+    }
+
     /// Stored as typed — trimming here would eat the space mid-word — but blank still means none.
     func setAlias(_ alias: String, for entryKey: String) {
         let value = alias.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? nil : alias

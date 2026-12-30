@@ -180,6 +180,45 @@ struct PaletteMenuClickTests {
         #expect(header.boundaries.isEmpty)
         header.editor.unmarkText()
     }
+
+    // MARK: Space after the query
+
+    @Test func spaceAtTheEndIsOfferedBeforeItIsTyped() throws {
+        let header = try HeaderField(text: "df", selection: NSRange(location: 2, length: 0))
+        try header.press(kVK_Space)
+        #expect(header.trailingSpaces == ["df"])
+        #expect(header.editor.string == "df")
+    }
+
+    @Test func aSpaceNothingClaimsIsTyped() throws {
+        let header = try HeaderField(text: "df", selection: NSRange(location: 2, length: 0))
+        header.claimsSpace = false
+        try header.press(kVK_Space)
+        #expect(header.editor.string == "df ")
+    }
+
+    @Test(arguments: [NSRange(location: 1, length: 0), NSRange(location: 0, length: 2)])
+    func spaceAnywhereElseIsOrdinaryText(_ selection: NSRange) throws {
+        let header = try HeaderField(text: "df", selection: selection)
+        try header.press(kVK_Space)
+        #expect(header.trailingSpaces.isEmpty)
+    }
+
+    @Test func aModifiedSpaceIsOrdinaryText() throws {
+        let header = try HeaderField(text: "df", selection: NSRange(location: 2, length: 0))
+        try header.press(kVK_Space, modifiers: .shift)
+        #expect(header.trailingSpaces.isEmpty)
+    }
+
+    @Test func markedIMETextOwnsSpace() throws {
+        let header = try HeaderField()
+        header.editor.setMarkedText(
+            "df", selectedRange: NSRange(location: 2, length: 0),
+            replacementRange: NSRange(location: 0, length: 0))
+        try header.press(kVK_Space)
+        #expect(header.trailingSpaces.isEmpty)
+        header.editor.unmarkText()
+    }
 }
 
 @MainActor
@@ -267,6 +306,8 @@ private final class PaletteFixture {
 private final class HeaderField {
     let editor: NSTextView
     private(set) var boundaries: [PalettePanel.HeaderFieldBoundary] = []
+    private(set) var trailingSpaces: [String] = []
+    var claimsSpace = true
     private let palette: PaletteFixture
 
     init(text: String = "", selection: NSRange = NSRange(location: 0, length: 0)) throws {
@@ -280,10 +321,20 @@ private final class HeaderField {
             self?.boundaries.append(boundary)
             return true
         }
+        palette.panel.onTrailingSpace = { [weak self] text in
+            guard let self, claimsSpace else { return false }
+            trailingSpaces.append(text)
+            return true
+        }
     }
 
     func press(_ code: Int, modifiers: NSEvent.ModifierFlags = []) throws {
-        let characters = code == kVK_LeftArrow ? "\u{F702}" : "\u{F703}"
+        let characters =
+            switch code {
+            case kVK_LeftArrow: "\u{F702}"
+            case kVK_Space: " "
+            default: "\u{F703}"
+            }
         let event = try #require(
             NSEvent.keyEvent(
                 with: .keyDown, location: .zero, modifierFlags: modifiers,

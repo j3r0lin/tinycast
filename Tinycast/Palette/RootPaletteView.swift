@@ -356,6 +356,7 @@ struct RootPaletteView: View {
                     WindowReader {
                         hostWindow = $0
                         installHeaderArrowHandler(in: $0)
+                        installTrailingSpaceHandler(in: $0)
                     }
                 )
                 // The window's frame is the size source, so the glass and clip stay matched.
@@ -517,6 +518,7 @@ struct RootPaletteView: View {
             .onDisappear {
                 menuPanel.hide()
                 (hostWindow as? PalettePanel)?.onHeaderFieldBoundaryArrow = nil
+                (hostWindow as? PalettePanel)?.onTrailingSpace = nil
             }
             // The first show builds this view after `prepare`, so no handler saw that reset.
             .onAppear {
@@ -1521,6 +1523,23 @@ struct RootPaletteView: View {
             case .trailing:
                 advanceTabFocus(backwards: false)
             }
+            return true
+        }
+    }
+
+    private func installTrailingSpaceHandler(in window: NSWindow?) {
+        guard let panel = window as? PalettePanel else { return }
+        panel.onTrailingSpace = { text in
+            guard searchFocused, argumentFocused == nil, !menuOpen, !vm.isControlListOpen, !isCollapsed,
+                text == vm.query
+            else { return false }
+            let screen = screen
+            let selection = selection(in: screen)
+            let field = screen.headerAccessory(at: selection, focus: $argumentFocused)?.fieldNames.first
+            guard screen.entersOnSpace(at: selection, hasFields: field != nil) else { return false }
+            // Clearing a query SwiftUI never drew reads as no change, so the field keeps its text.
+            panel.contentView?.layoutSubtreeIfNeeded()
+            if let field { argumentFocused = field } else { activateSelection() }
             return true
         }
     }

@@ -612,6 +612,11 @@ Most ⌘/⌃ chords reach SwiftUI's `onKeyPress` fine. Several kinds do not. All
 handled in `PalettePanel.sendEvent` before `super` hands the event to the responder chain:
 
 - **A bare backspace**: the field editor consumes it as an edit (`onBareBackspace`).
+- **Space at the end of the search text** (`onTrailingSpace`), which an alias may turn into an entry's
+  field or screen. The handler lays the view out before it acts, since SwiftUI skips updating the
+  field when a query is typed and cleared between two draws. The panel then holds the event loop
+  until the field drops the alias, at most a quarter second, so letters queued behind the Space land
+  after it. A Space that composes in an IME, repeats or carries a modifier is left alone.
 - **Chords with no main menu item**: ⌘w, which an app with a menu bar would never see here.
 - **The physical number-row slots.** `FavoriteSlots` matches ⌘1…⌘0 by key code before fixed command
   chords, then publishes the resolved position to the active screen. Only the launcher and clipboard
