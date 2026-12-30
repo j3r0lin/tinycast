@@ -45,8 +45,12 @@ struct ExtensionFormView: View {
             .scrollFollowsSelection(
                 scroll, row: focusedRowID, atOrigin: selection == 0, proxy: proxy)
         }
-        // A form arrives with whatever row the screen before it left behind, so it states its own.
-        .onAppear { focus(screen.autoFocusedField) }
+        // States its own row, a turn late: the palette clearing its search focus would drop this one.
+        .task {
+            await Task.yield()
+            guard !Task.isCancelled else { return }
+            focus(screen.autoFocusedField)
+        }
         .onDisappear { palette.noteEditingField(false) }
         // The palette moves the selection with ↑/↓ and ⇥; focus follows it, and a click leads it.
         .onChange(of: selection) { focus(selection) }
