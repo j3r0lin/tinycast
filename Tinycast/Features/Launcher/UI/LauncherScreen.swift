@@ -61,8 +61,12 @@ struct LauncherScreen: PaletteScreen {
                 query: vm.query, visibility: visibility, favorites: favorites, hotKeys: core.hotKeys)
         var results = ordered.entries
         var matchCount = ordered.matchCount
-        // A typed web address leads: nothing the index holds answers it better.
-        if pinned == nil, let browser = CommandCatalog.openInBrowser(for: vm.query),
+        // A typed web address or issue key leads: nothing the index holds answers it better.
+        if pinned == nil,
+            let browser = CommandCatalog.openInBrowser(for: vm.query)
+                ?? CommandCatalog.openJiraIssue(
+                    for: vm.query,
+                    baseURL: UserDefaults.standard.string(forKey: CommandCatalog.jiraBaseURLKey)),
             visibility.isVisible(browser)
         {
             results.insert(browser, at: 0)
