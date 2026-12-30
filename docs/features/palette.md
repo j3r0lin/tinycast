@@ -220,8 +220,11 @@ these invariants:
   ↵ on a blank required argument focuses it instead of launching.
 - **Never read a `@FocusState` back in the tick that writes it.** It still reports the old field, so
   `searchFocused = argumentFocused == nil` resolved to `false` and Tab out of the last argument
-  focused nothing; AppKit's key-view loop then answered the next presses instead. Both writes come
-  from one local value.
+  focused nothing; AppKit's key-view loop then answered the next presses instead. `advanceTabFocus`
+  branches on its local value instead.
+- **Entering an argument field writes only `argumentFocused`.** SwiftUI clears `searchFocused` itself as
+  focus moves. On macOS 14, also writing `searchFocused = false` in that tick drops the new focus too,
+  leaving the panel itself as first responder.
 - Returning focus this way leaves the query selected, because AppKit selects the whole string as the
   field editor comes back; here that is the wanted reset rather than the hazard it is under ↵.
 - A field declaring `options=` is **chosen, not typed**: it hands back a `PopoverMenuContent` and the

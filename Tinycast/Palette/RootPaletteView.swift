@@ -27,7 +27,7 @@ struct RootPaletteView: View {
     @Environment(\.metrics) private var metrics
     @Environment(\.openURL) private var openURL
     @FocusState private var searchFocused: Bool
-    /// Kept apart from the search field's own focus. See docs/features/palette.md.
+    /// Set this alone to enter a field; see docs/features/palette.md on not clearing `searchFocused`.
     @FocusState private var argumentFocused: String?
     /// Which in-window menu is open; at most one, so the state cannot disagree with itself.
     @State private var openMenu: OpenMenu?
@@ -1500,8 +1500,7 @@ struct RootPaletteView: View {
         }
         // Read from the local value: a `@FocusState` set in this tick still reads back stale.
         let next = accessory.field(after: argumentFocused, backwards: backwards)
-        argumentFocused = next
-        searchFocused = next == nil
+        if let next { argumentFocused = next } else { returnFocusToSearchField() }
     }
 
     /// Right at an inline field's end and Left at its start continue the same ring as Tab.
@@ -1538,7 +1537,6 @@ struct RootPaletteView: View {
             let field = headerAccessory?.firstIncompleteField
         else { return }
         argumentFocused = field
-        searchFocused = false
         vm.pendingArgumentEntryID = nil
     }
 
@@ -1546,7 +1544,6 @@ struct RootPaletteView: View {
     private func openArgumentOptions(_ field: String) {
         guard let accessory = headerAccessory, accessory.optionsMenu(field) != nil else { return }
         argumentFocused = field
-        searchFocused = false
         argumentOptionsField = field
         open(.argumentOptions, highlighting: 0)
     }
@@ -1592,7 +1589,6 @@ struct RootPaletteView: View {
         // An unfilled field blocks the launch; focus it instead of acting on a half-typed row.
         if let incomplete = headerAccessory?.firstIncompleteField {
             argumentFocused = incomplete
-            searchFocused = false
             return
         }
         let screen = screen
