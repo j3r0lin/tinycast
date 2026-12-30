@@ -197,7 +197,6 @@ Tinycast is an all-in-one launcher, not a full window manager. Its window tools 
 - **Fix accidental capitals as you type.** ([#1387](https://github.com/abue-ammar/tinycast/issues/1387))
 - **Type into Translate with auto direction.** ([#1032](https://github.com/abue-ammar/tinycast/issues/1032))
 - **The camera inside the palette.** It stays in its own window. ([#1578](https://github.com/abue-ammar/tinycast/issues/1578))
-- **Spelling suggestions in Define Word.** ([#1551](https://github.com/abue-ammar/tinycast/issues/1551))
 - **File Search extras:** Finder tags, folder search inside Finder or Open dialogs, Tab into a
   folder, and play controls for audio and video. File Search finds files, and that's all. ([#1001](https://github.com/abue-ammar/tinycast/issues/1001), [#326](https://github.com/abue-ammar/tinycast/issues/326), [#1125](https://github.com/abue-ammar/tinycast/issues/1125), [#685](https://github.com/abue-ammar/tinycast/issues/685), [#683](https://github.com/abue-ammar/tinycast/issues/683))
 - **Fetch website icons for Quicklinks.** **Instead:** pick an icon yourself. ([#826](https://github.com/abue-ammar/tinycast/issues/826))

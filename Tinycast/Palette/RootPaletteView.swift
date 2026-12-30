@@ -437,7 +437,7 @@ struct RootPaletteView: View {
                 land(restoringSelection: true)
                 if vm.mode == .fileSearch { fileSearch.search(vm.query, filter: vm.fileSearchFilter) }
                 if vm.mode == .launcher { core.fileSearchCoordinator.searchFromLauncher(vm.query) }
-                if vm.mode == .dictionary { dictionary.lookUp(vm.query) }
+                if vm.mode == .dictionary { dictionary.lookUp { vm.query } }
                 if vm.mode == .menuSearch { menuSearch.filter(vm.query) }
                 if vm.mode == .switchWindows { windowSwitch.filter(vm.query) }
                 // A command that took over the search text filters its own list.
@@ -477,7 +477,7 @@ struct RootPaletteView: View {
                 }
                 if vm.mode == .dictionary {
                     dictionary.refreshScopes()
-                    dictionary.lookUp(vm.query)
+                    dictionary.lookUp { vm.query }
                 } else {
                     dictionary.reset()
                 }

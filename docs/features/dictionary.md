@@ -2,7 +2,8 @@
 
 `Define Word` is a launcher command and a fallback. The command opens the dictionary screen (`.dictionary`)
 empty; the fallback opens it on whatever was typed. The search field stays the term, so a different
-word is one edit away. Everything is read from the dictionaries enabled in Dictionary.app: no network,
+word is one edit away. Words the text may become are listed on the left, the selected one's page on the
+right. Everything is read from the dictionaries enabled in Dictionary.app: no network,
 no bundled word list.
 
 ## Invariants
@@ -39,8 +40,17 @@ no bundled word list.
   each time the screen opens. The scope lives on `DictionarySession` until quit, never on disk.
 - **Lookups run off the main actor.** A long entry (`run`, `take`) is a few hundred blocks, so
   `DictionarySession` debounces the query and looks it up detached, the way `FileSearchSession` does.
-  The previous page stays up until the next resolves, and ↵ and ⌘K act on that page (what is shown
-  is what is copied), so neither the page nor the footer flickers while typing.
+  The previous list and page stay up until the next resolve together, and ↵ and ⌘K act on the selected
+  candidate, so neither the page nor the footer flickers while typing. Only ↵ or ⌘↵ on a candidate
+  whose page has not arrived yet reads on the main actor. The query is read again when the debounce
+  ends, because SwiftUI drops the last `onChange` of a burst faster than a frame.
+- **The spell checker orders the candidates, the dictionaries decide them.** The typed text comes
+  first when it is a word itself. `WordSpeller` then gives `NSSpellChecker`'s completions, likeliest
+  first, and a prefix search (`DCSCopyRecordsForSearchString` with method 1) fills the rest with
+  headwords, phrases and Chinese. `DictionaryCandidate.list` keeps only what an enabled dictionary
+  defines and folds an inflection into its headword. Corrections are asked for only when nothing
+  matched, so `recieve` offers `receive`. One Latin letter completes nothing: it starts tens of
+  thousands of headwords, and that search is the slow one.
 
 ## Actions
 
@@ -48,6 +58,8 @@ no bundled word list.
 | --- | ----------------------------------------------------------------------------- |
 | ↵   | Copy Definition: the whole entry, one line per block, then the palette closes |
 | ⌘↵  | Open in Dictionary: `dict://<term>`, for every other enabled dictionary       |
+| ↑↓  | Move between candidates; the page follows                                     |
+| ⇥   | Put the selected candidate in the search field, ready to be typed on          |
 
 The first enabled dictionary that knows the term answers, in Dictionary.app's own order, unless the
 header's selector (⌘P) is set to Thesaurus. A term none of them knows reads "No definition found".
