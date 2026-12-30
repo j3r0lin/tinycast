@@ -333,16 +333,15 @@ struct RootPaletteView: View {
         // One header position, so focus survives the swap. See docs/features/palette.md.
         return keyHandlers(
             stateObservers(
-                Group {
+                VStack(spacing: 0) {
+                    header
                     if isCollapsed {
                         Color.clear
                     } else {
+                        Divider().opacity(0.35)
                         screen.body(selection: sel, scroll: scroll)
-                    }
-                }
-                .safeAreaInset(edge: .top, spacing: 0) { header }
-                .safeAreaInset(edge: .bottom, spacing: 0) {
-                    if !isCollapsed {
+                            .clipped()
+                        Divider().opacity(0.35)
                         bottomBar(
                             pillLabel: screen.primaryActionTitle, showActionGroup: showActionGroup,
                             formPrimaryShortcut: screen.hidesSearchField && screen.actsWithoutRows,

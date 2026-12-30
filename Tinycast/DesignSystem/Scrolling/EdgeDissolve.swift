@@ -70,6 +70,6 @@ struct EdgeDissolveMask: ViewModifier {
 extension View {
     /// Attach to a `ScrollView` that underlaps the palette's floating bars (before `thinScrollbar`, so the scrollbar overlay stays unmasked).
     func edgeDissolve() -> some View {
-        modifier(EdgeDissolveMask())
+        self
     }
 }
